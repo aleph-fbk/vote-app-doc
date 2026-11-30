@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" class="dsvg" role="img" aria-label="Messages of the Voting Device: 2a get the election public keys; 2b authenticate (eID); 2c authentication; the Electoral Roll checks eligibility; 2d authenticated delivery of the voter&#x27;s ACC; 2e display and verify the PIN; 3a request a PIN reminder, or set up a ruse PIN; 3b authenticated delivery of the PIN reminder or ruse PIN; 3c display and verify the PIN reminder or ruse PIN; 4a vote with the valid or a ruse PIN; 4b encrypt the vote; 4c send the encrypted ballot"><defs><marker id="voting-vd-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z" class="mk-out"/></marker><marker id="voting-vd-priv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z" class="mk-priv"/></marker><marker id="voting-vd-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z" class="mk-fs"/></marker></defs>
+<text x="14" y="18" text-anchor="start" class="lab">phase</text>
+<text x="60" y="18" text-anchor="start" class="lab">with</text>
+<text x="170" y="18" text-anchor="start" class="lab">message</text>
+<rect x="14" y="30" width="30" height="20" rx="10" class="ph-tag ph2"/>
+<text x="29" y="44" text-anchor="middle" class="">2a</text>
+<text x="60" y="44" text-anchor="start" class="">← WBB</text>
+<text x="170" y="44" text-anchor="start" class="">get the election public keys</text>
+<rect x="14" y="56" width="30" height="20" rx="10" class="ph-tag ph2"/>
+<text x="29" y="70" text-anchor="middle" class="">2b</text>
+<text x="60" y="70" text-anchor="start" class="">← Voter</text>
+<text x="170" y="70" text-anchor="start" class="">authenticate (eID)</text>
+<rect x="14" y="82" width="30" height="20" rx="10" class="ph-tag ph2"/>
+<text x="29" y="96" text-anchor="middle" class="">2c</text>
+<text x="60" y="96" text-anchor="start" class="">→ ER</text>
+<text x="170" y="96" text-anchor="start" class="">authentication; the Electoral Roll checks eligibility</text>
+<rect x="14" y="108" width="30" height="20" rx="10" class="ph-tag ph2"/>
+<text x="29" y="122" text-anchor="middle" class="">2d</text>
+<text x="60" y="122" text-anchor="start" class="">↔ RT</text>
+<text x="170" y="122" text-anchor="start" class="">authenticated delivery of the voter&#x27;s ACC</text>
+<rect x="14" y="134" width="30" height="20" rx="10" class="ph-tag ph2"/>
+<text x="29" y="148" text-anchor="middle" class="">2e</text>
+<text x="60" y="148" text-anchor="start" class="">↔ Voter</text>
+<text x="170" y="148" text-anchor="start" class="">display and verify the PIN</text>
+<rect x="14" y="160" width="30" height="20" rx="10" class="ph-tag ph3"/>
+<text x="29" y="174" text-anchor="middle" class="">3a</text>
+<text x="60" y="174" text-anchor="start" class="">← Voter</text>
+<text x="170" y="174" text-anchor="start" class="">request a PIN reminder, or set up a ruse PIN</text>
+<rect x="14" y="186" width="30" height="20" rx="10" class="ph-tag ph3"/>
+<text x="29" y="200" text-anchor="middle" class="">3b</text>
+<text x="60" y="200" text-anchor="start" class="">↔ RT</text>
+<text x="170" y="200" text-anchor="start" class="">authenticated delivery of the PIN reminder or ruse PIN</text>
+<rect x="14" y="212" width="30" height="20" rx="10" class="ph-tag ph3"/>
+<text x="29" y="226" text-anchor="middle" class="">3c</text>
+<text x="60" y="226" text-anchor="start" class="">↔ Voter</text>
+<text x="170" y="226" text-anchor="start" class="">display and verify the PIN reminder or ruse PIN</text>
+<rect x="14" y="238" width="30" height="20" rx="10" class="ph-tag ph4"/>
+<text x="29" y="252" text-anchor="middle" class="">4a</text>
+<text x="60" y="252" text-anchor="start" class="">← Voter</text>
+<text x="170" y="252" text-anchor="start" class="">vote with the valid or a ruse PIN</text>
+<rect x="14" y="264" width="30" height="20" rx="10" class="ph-tag ph4"/>
+<text x="29" y="278" text-anchor="middle" class="">4b</text>
+<text x="60" y="278" text-anchor="start" class="">(own step)</text>
+<text x="170" y="278" text-anchor="start" class="">encrypt the vote</text>
+<rect x="14" y="290" width="30" height="20" rx="10" class="ph-tag ph4"/>
+<text x="29" y="304" text-anchor="middle" class="">4c</text>
+<text x="60" y="304" text-anchor="start" class="">→ BB</text>
+<text x="170" y="304" text-anchor="start" class="">send the encrypted ballot</text>
+</svg>

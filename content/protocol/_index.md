@@ -29,8 +29,7 @@ We identify with *users* all the other actors interacting with the protocol.
 
 ## Voting phases
 
-![high-level-voting-protocol](/images/high-level-voting-protocol.svg)
-*Simplified Diagram of our E-Voting solution. The five phases are represented in different colours: <span style="color:green">1-Setup</span>, <span style="color:blue">2-Enrollment</span>, <span style="color:purple">3-Credential Management</span>, <span style="color:red">4-Voting</span>, and <span style="color:orange">5-Tallying</span>.*
+{{< diagram-card "voting" "plain" >}}
 
 1. **Setup**: The protocol parameters are chosen, and the public keys are generated (1a and 1b) and published (1c).
 Given some election parameters (1d), the registration authorities (Registration Tellers) cooperatively generate a voting credential for every eligible voter and publish the public parts (1e).

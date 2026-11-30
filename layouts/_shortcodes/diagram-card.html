@@ -1,0 +1,112 @@
+{{- /*
+  Expandable diagram card.  Usage:  {{< diagram-card "example" >}}
+  Add "bare" ({{< diagram-card "example" "bare" >}}) to drop the eyebrow and
+  summary, e.g. on a page whose fact sheet already says them, or "plain" to
+  drop the whole banner (the title then shows only while zoomed in, before
+  the "› step" crumb).
+  card.json "picker" draws the view buttons as coloured steps instead of a pill
+  bar: "stepper" (numbered timeline), "band" (chevrons), "rail" (vertical list
+  left of the diagram, with each view's "desc") or "tabs" (folder tabs). Each
+  view with "num" and "color" (a palette name: fn, cc, fs, pv, pf) is a step
+  in that colour; a view without them (e.g. "All") is a plain button.
+  Reads assets/diagrams/<name>/card.json and the SVGs next to it, which
+  tools/diagrams/<name>.py generates. The first view is the compact one.
+  Clicking a step (data-step) zooms the diagram into that step and fades into
+  its detail (assets/js/diagram-card.js); on narrow screens or with reduced
+  motion the detail opens below instead.
+*/ -}}
+{{- $name := .Get 0 -}}
+{{- $bare := eq (.Get 1) "bare" -}}
+{{- $plain := eq (.Get 1) "plain" -}}
+{{- $dir := printf "diagrams/%s/" $name -}}
+{{- $card := (resources.Get (print $dir "card.json")) | transform.Unmarshal -}}
+{{- /* CSS and JS: layouts/partials/custom/head-end.html */ -}}
+<figure class="dcard" data-dcard="{{ $name }}" id="dcard-{{ $name }}">
+  <div class="dcard-head">
+    <div class="dcard-intro">
+      {{- if $plain }}
+      <div class="dcard-title dcard-title-plain">{{ $card.title }}</div>
+      {{- else if $bare }}
+      <div class="dcard-title dcard-title-sm">{{ $card.title }} at a glance</div>
+      {{- else }}
+      <div class="dcard-eyebrow">{{ $card.eyebrow }}</div>
+      <div class="dcard-title">{{ $card.title }}</div>
+      <div class="dcard-summary">{{ $card.summary }}</div>
+      {{- end }}
+    </div>
+    {{- if gt (len $card.views) 1 }}
+    {{- with $card.picker }}
+    <div class="dcard-views dcard-steps dcard-picker-{{ . }}" role="group" aria-label="Diagram view">
+      {{- range $i, $v := $card.views }}
+      {{- $pressed := cond (eq $i 0) "true" "false" }}
+      {{- if $v.color }}
+      <button type="button" class="st-step" data-view="{{ $v.id }}" data-label="{{ $v.label }}" aria-pressed="{{ $pressed }}" style="--c: var(--d-{{ $v.color }}L); --c-bg: var(--d-{{ $v.color }})"><span class="st-dot">{{ $v.num }}</span><span class="st-label">{{ $v.label }}</span>{{ with $v.desc }}<span class="st-desc">{{ . }}</span>{{ end }}</button>
+      {{- else }}
+      <button type="button" class="st-all" data-view="{{ $v.id }}" aria-pressed="{{ $pressed }}">{{ $v.label }}</button>
+      {{- end }}
+      {{- end }}
+    </div>
+    {{- else }}
+    <div class="dcard-views" role="group" aria-label="Diagram view">
+      {{- range $i, $v := $card.views }}
+      <button type="button" data-view="{{ $v.id }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $v.label }}</button>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+  <div class="dcard-stage">
+  {{- range $i, $v := $card.views }}
+  <div class="dcard-view" data-view-panel="{{ $v.id }}"{{ if ne $i 0 }} hidden{{ end }}>
+    {{ (resources.Get (print $dir $v.id ".svg")).Content | safeHTML }}
+  </div>
+  {{- end }}
+  <div class="dcard-drawer"><div class="dcard-drawer-inner">
+    {{- range $card.steps }}
+    <section class="dcard-detail" data-detail="{{ .id }}" hidden aria-label="{{ .title }} details">
+      <div class="dcard-detail-head">
+        <div class="dcard-detail-title">{{ .title }}</div>
+        <button type="button" class="dcard-close">Close</button>
+      </div>
+      <div class="dcard-view">{{ (resources.Get (print $dir .id ".svg")).Content | safeHTML }}</div>
+      <p class="dcard-caption">{{ .caption }}</p>
+    </section>
+    {{- end }}
+  </div></div>
+  </div>
+  {{- /* Legend entries: card.json "legend" (keys below or custom maps, in order), or all but "link" and "shared". */ -}}
+  {{- $items := dict
+    "func"  `<svg viewBox="0 0 28 14" aria-hidden="true" class="k-func"><rect x="1" y="1" width="26" height="12" rx="5" class="sh"/></svg>step`
+    "art"   `<svg viewBox="0 0 28 14" aria-hidden="true" class="k-art"><rect x="1" y="1" width="26" height="12" class="sh"/></svg>public value`
+    "priv"  `<svg viewBox="0 0 28 14" aria-hidden="true" class="k-priv"><rect x="1" y="1" width="26" height="12" class="sh"/></svg>private value`
+    "circ"  `<svg viewBox="0 0 28 14" aria-hidden="true" class="k-circ"><polygon points="5,1 23,1 27,13 1,13" class="sh"/></svg>circuit / constraints`
+    "fs"    `<svg viewBox="0 0 28 14" aria-hidden="true" class="k-fs"><rect x="1" y="1" width="26" height="12" rx="3" class="sh"/></svg>transcript`
+    "proof" `<svg viewBox="0 0 28 14" aria-hidden="true" class="k-proof"><rect x="1" y="1" width="26" height="12" class="sh"/></svg>proof`
+    "out"   `<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1,7 H27" class="e e-out"/></svg>output`
+    "in"    `<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1,7 H27" class="e e-priv"/></svg>private input`
+    "link"  `<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1,7 H27" class="e e-link"/></svg>same blinding`
+    "shared" `<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1,7 H27" class="e e-link"/></svg>shared commitment`
+    "abs"   `<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1,7 H27" class="e e-abs"/></svg>absorb into transcript`
+    "sq"    `<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1,7 H27" class="e e-sq"/></svg>challenge from transcript`
+  -}}
+  {{- $keys := $card.legend | default (slice "func" "art" "priv" "circ" "fs" "proof" "out" "in" "abs" "sq") }}
+  <div class="dcard-legend">
+    {{- range $keys }}
+    {{- if reflect.IsMap . }}
+    {{- /* custom entry: {"box": "<kind class>", "label": …} draws a rounded box in k-<kind>;
+           {"line": "<edge class>", "label": …} draws a line in that class;
+           {"key": "<key above>", "label": …} reuses a swatch with a new label */}}
+    {{- if .box }}
+    <span><svg viewBox="0 0 28 14" aria-hidden="true" class="k-{{ .box }}"><rect x="1" y="1" width="26" height="12" rx="4" class="sh"/></svg>{{ .label }}</span>
+    {{- else if .line }}
+    <span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1,7 H27" class="e {{ .line }}"/></svg>{{ .label }}</span>
+    {{- else }}
+    <span>{{ replaceRE `</svg>.*$` "</svg>" (index $items .key) | safeHTML }}{{ .label }}</span>
+    {{- end }}
+    {{- else }}
+    <span>{{ index $items . | safeHTML }}</span>
+    {{- end }}
+    {{- end }}
+    {{- with $card.source }}<span class="dcard-source">Source: {{ . }}</span>{{ end }}
+  </div>
+</figure>

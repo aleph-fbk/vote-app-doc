@@ -1,5 +1,5 @@
 <div class="site-inline-search">
-  <label class="hx:sr-only" for="site-inline-search-input">Search</label>
+  <label class="hx:sr-only" for="site-inline-search-input">Search documentation</label>
   <svg class="site-inline-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <circle cx="11" cy="11" r="7"></circle>
     <path d="m20 20-4-4"></path>
@@ -8,11 +8,16 @@
     id="site-inline-search-input"
     class="site-inline-search-input"
     type="search"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-haspopup="listbox"
     autocomplete="off"
-    placeholder="Search..."
-    aria-label="Search"
+    placeholder="Search docs"
     aria-controls="site-inline-search-results"
     aria-expanded="false"
   />
-  <ul id="site-inline-search-results" class="site-inline-search-results" role="listbox" hidden></ul>
+  <div class="site-inline-search-panel" hidden>
+    <ul id="site-inline-search-results" class="site-inline-search-results" role="listbox" aria-label="Documentation results"></ul>
+    <p class="site-inline-search-status" role="status" aria-live="polite"></p>
+  </div>
 </div>

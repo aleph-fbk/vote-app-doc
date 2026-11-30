@@ -46,6 +46,8 @@ menus:
       url: "https://aleph.fbk.eu"
       params:
         icon: aleph-logo-white
+        # shown in the page footer instead of the header on phones
+        mobileFooter: true
     - name: GitHub
       weight: 500
       url: "https://github.com/aleph-fbk"
@@ -56,17 +58,22 @@ menus:
       url: "https://www.fbk.eu"
       params:
         icon: fbk-logo-white
+        mobileFooter: true
 
 params:
 
   description: A description of this project.
 
   navbar:
+    # header spans the screen (burger and title left, icons right); page stays "wide"
+    width: full
     displayTitle: true
-    displayLogo: true
+    # the ballot site mark is drawn in layouts/_partials/navbar-title.html instead
+    displayLogo: false
     logo:
       path: images/favicon-dark.svg
       dark: images/favicon.svg
+      link: /
       #width: 40
       height: 20
 
@@ -104,6 +111,8 @@ params:
       display: hover
 
   page:
+    # normal (80rem) | wide (90rem) | full (100%)
+    width: wide
     tabs:
       sync: true
 

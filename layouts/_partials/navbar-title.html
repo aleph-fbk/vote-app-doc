@@ -1,0 +1,36 @@
+{{- /* Override of Hextra v0.13.0 _partials/navbar-title.html: adds the desktop
+       navigation burger (assets/js/site-nav.js) before the logo, and the title
+       gets the class .site-title (regular weight, see custom.css); the Vote App
+       ballot mark is drawn before it (Hextra's logo is off: displayLogo). Hextra's own
+       burger stays on phones. The rest is Hextra unchanged; re-copy if Hextra
+       is upgraded. */ -}}
+<button type="button" class="site-nav-toggle" aria-label="Site navigation" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+{{- $logoPath := .Site.Params.navbar.logo.path | default "images/logo.svg" -}}
+{{- $logoLink := .Site.Params.navbar.logo.link | default .Site.Home.RelPermalink -}}
+{{- $logoWidth := .Site.Params.navbar.logo.width | default "20" -}}
+{{- $logoHeight := .Site.Params.navbar.logo.height | default "20" -}}
+{{- $logoDarkPath := .Site.Params.navbar.logo.dark | default $logoPath -}}
+
+<a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="{{ $logoLink }}">
+  {{- $displayTitle := (.Site.Params.navbar.displayTitle | default true) }}
+  {{- if (.Site.Params.navbar.displayLogo | default true) }}
+    <img class="hx:mr-2 hx:block hx:dark:hidden" src="{{ $logoPath | relURL }}" alt="{{ cond $displayTitle `Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+    <img class="hx:mr-2 hx:hidden hx:dark:block" src="{{ $logoDarkPath | relURL }}" alt="{{ cond $displayTitle `Dark Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+  {{- end }}
+  {{- /* site mark: the favicon's ballot cut out of a white disc (static/icons/vote-ballot.svg;
+         keep the two in step). A mask, not a drawn ballot, so the header's own colour shows
+         through in light and dark mode; colours are attributes, independent of any stylesheet. */}}
+  <svg class="site-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" style="flex:none;margin-right:.55rem">
+    <mask id="site-mark-cut">
+      <rect width="32" height="32" fill="#fff"/>
+      <rect x="9" y="6" width="14" height="20" rx="1.5" fill="#000"/>
+      <path d="M12 16.5 L15 19.5 L20.5 12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="miter"/>
+    </mask>
+    <circle cx="16" cy="16" r="16" fill="#fff" mask="url(#site-mark-cut)"/>
+  </svg>
+  {{- if $displayTitle }}
+    <span class="site-title hx:mr-2 hx:inline hx:select-none">{{- .Site.Title -}}</span>
+  {{- end }}
+</a>

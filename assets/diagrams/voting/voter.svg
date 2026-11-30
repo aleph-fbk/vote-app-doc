@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" class="dsvg" role="img" aria-label="Messages of the Voter: 2b authenticate (eID); 2e display and verify the PIN; 3a request a PIN reminder, or set up a ruse PIN; 3c display and verify the PIN reminder or ruse PIN; 4a vote with the valid or a ruse PIN"><defs><marker id="voting-voter-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z" class="mk-out"/></marker><marker id="voting-voter-priv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z" class="mk-priv"/></marker><marker id="voting-voter-fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z" class="mk-fs"/></marker></defs>
+<text x="14" y="18" text-anchor="start" class="lab">phase</text>
+<text x="60" y="18" text-anchor="start" class="lab">with</text>
+<text x="170" y="18" text-anchor="start" class="lab">message</text>
+<rect x="14" y="30" width="30" height="20" rx="10" class="ph-tag ph2"/>
+<text x="29" y="44" text-anchor="middle" class="">2b</text>
+<text x="60" y="44" text-anchor="start" class="">→ Device</text>
+<text x="170" y="44" text-anchor="start" class="">authenticate (eID)</text>
+<rect x="14" y="56" width="30" height="20" rx="10" class="ph-tag ph2"/>
+<text x="29" y="70" text-anchor="middle" class="">2e</text>
+<text x="60" y="70" text-anchor="start" class="">↔ Device</text>
+<text x="170" y="70" text-anchor="start" class="">display and verify the PIN</text>
+<rect x="14" y="82" width="30" height="20" rx="10" class="ph-tag ph3"/>
+<text x="29" y="96" text-anchor="middle" class="">3a</text>
+<text x="60" y="96" text-anchor="start" class="">→ Device</text>
+<text x="170" y="96" text-anchor="start" class="">request a PIN reminder, or set up a ruse PIN</text>
+<rect x="14" y="108" width="30" height="20" rx="10" class="ph-tag ph3"/>
+<text x="29" y="122" text-anchor="middle" class="">3c</text>
+<text x="60" y="122" text-anchor="start" class="">↔ Device</text>
+<text x="170" y="122" text-anchor="start" class="">display and verify the PIN reminder or ruse PIN</text>
+<rect x="14" y="134" width="30" height="20" rx="10" class="ph-tag ph4"/>
+<text x="29" y="148" text-anchor="middle" class="">4a</text>
+<text x="60" y="148" text-anchor="start" class="">→ Device</text>
+<text x="170" y="148" text-anchor="start" class="">vote with the valid or a ruse PIN</text>
+</svg>
