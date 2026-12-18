@@ -1,3 +1,6 @@
+# Settings of this site. Everything not set here comes from the Aleph theme
+# (hugo.yaml in github.com/mscuro-fbk/aleph-theme); a value set here wins.
+
 baseURL: https://example.org/
 languageCode: en-us
 title: Vote App
@@ -6,7 +9,7 @@ defaultContentLanguage: en
 
 module:
   imports:
-    - path: github.com/imfing/hextra
+    - path: github.com/mscuro-fbk/aleph-theme
   mounts:
     - source: 'assets'
       target: 'assets'
@@ -19,24 +22,14 @@ module:
         - '**/nocite.md'
         - '**/*out.md'
 
-markup:
-  goldmark:
-    # to support Details shortcode, enable rendering raw html
-    renderer:
-      unsafe: true
-    extensions:
-      passthrough:
-        # KaTeX
-        delimiters:
-          block: [['\[', '\]'], ['$$', '$$']]
-          inline: [['\(', '\)'], ['$', '$']]
-        enable: true
+params:
+  description: Documentation of Vote App, an electronic voting system for secure, verifiable and coercion-resistant remote voting.
+  navbar:
+    # the ballot mark is drawn in layouts/_partials/navbar-title.html instead
+    displayLogo: false
 
 menus:
   main:
-    #- name: Home
-    #  pageRef: /
-    #  weight: 100
     - name: Search
       weight: 200
       params:
@@ -60,85 +53,11 @@ menus:
         icon: fbk-logo-white
         mobileFooter: true
 
-params:
-
-  description: A description of this project.
-
-  navbar:
-    # header spans the screen (burger and title left, icons right); page stays "wide"
-    width: full
-    displayTitle: true
-    # the ballot site mark is drawn in layouts/_partials/navbar-title.html instead
-    displayLogo: false
-    logo:
-      path: images/favicon-dark.svg
-      dark: images/favicon.svg
-      link: /
-      #width: 40
-      height: 20
-
-  # Display the last modification date
-  displayUpdatedDate: true
-  dateFormat: "January 2, 2006"
-
-  theme:
-    # light | dark | system
-    default: light
-    displayToggle: true
-  
-  footer:
-    enable: true
-    displayCopyright: true
-    displayPoweredBy: false
-
-  # Search
-  # flexsearch is enabled by default
-  search:
-    enable: true
-    type: flexsearch
-
-    flexsearch:
-      # index page by: content | summary | heading | title
-      index: content
-      # full | forward | reverse | strict
-      # https://github.com/nextapps-de/flexsearch/#tokenizer-prefix-search
-      tokenize: forward
-
-  highlight:
-    copy:
-      enable: true
-      # hover | always
-      display: hover
-
-  page:
-    # normal (80rem) | wide (90rem) | full (100%)
-    width: wide
-    tabs:
-      sync: true
-
-  math:
-    engine: mathjax
-
+# take the theme's settings for Markdown, maths, code and privacy
+markup:
+  _merge: deep
 privacy:
-  disqus:
-    disable: true
-  googleAnalytics:
-    disable: true
-    respectDoNotTrack: true
-  instagram:
-    disable: true
-    simple: true
-  vimeo:
-    disable: true
-    enableDNT: true
-    simple: true
-  x:
-    disable: true
-    enableDNT: true
-    simple: true
-  youTube:
-    disable: true
-    privacyEnhanced: true
+  _merge: deep
 
 caches:
   images:

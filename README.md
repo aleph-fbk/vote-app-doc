@@ -1,6 +1,6 @@
 # Vote App documentation
 
-The Vote App documentation site, built with [Hugo](https://gohugo.io/) and the [Hextra theme](https://imfing.github.io/hextra/). It follows the Aleph web template: inline search, a slide-in navigation panel, the Inter font, a small set of reusable icons, and zoomable diagram cards drawn from Python.
+The Vote App documentation site, built with [Hugo](https://gohugo.io/). The look (blue header, inline search, slide-in navigation, Inter font, homepage masthead) comes from the [Aleph theme](https://github.com/mscuro-fbk/aleph-theme). This repository adds the content, the ballot icon, and zoomable diagram cards drawn from Python.
 
 ## Requirements
 
@@ -48,13 +48,10 @@ Useful files to edit:
 - `hugo.yaml` — site title, description, header links, and theme settings.
 - `content/_index.md` — homepage overview, resources and links to the main sections.
 - `content/protocol/`, `content/bulletin_board/`, `content/performance/` — the three sections.
-- `data/icons.yaml` — reusable SVG icons.
-- `static/images/` — site logo and light/dark logo variants (`params.navbar.logo` in `hugo.yaml`).
-- `static/favicon-aleph.png` — browser tab icon (`layouts/_partials/favicons.html`).
+- `assets/css/custom.css` — this site's own styles, loaded after the theme's.
+- `static/icons/vote-ballot*` — the ballot icon (`layouts/_partials/favicons.html`); the same ballot is drawn in the header by `layouts/_partials/navbar-title.html`.
 
-Update the homepage cards when you add, remove, or rename a main section.
-
-To give the homepage a larger lead paragraph, wrap it as `<p class="home-lead">…</p>`.
+The homepage title and `description` (in `content/_index.md`) fill the blue masthead. Update the homepage cards when you add, remove, or rename a main section.
 
 ## Images
 
@@ -86,29 +83,14 @@ By way of example, use
 pandoc -t markdown_strict --citeproc nocite.md -o bib-out.md --bibliography standards.bib --csl=apa-no-ampersand.csl
 ```
 
-## Site layout and style
+## Theme
 
-What the template adds on top of Hextra, and where it lives:
+The theme is a Hugo module. The site is rebuilt with its newest release on every push to `main` and once a week (`.github/workflows/publish.yaml`).
 
-| Feature | Files |
-| --- | --- |
-| FBK-blue header (solid dark in dark mode), inline search box in the header | `assets/css/custom.css` (top), `layouts/partials/search.html`, `static/js/inline-search.js` |
-| Navigation burger on desktop: the sidebar is hidden and slides in over the page (FBK blue in light mode). Phones keep Hextra’s own menu. | `layouts/_partials/navbar-title.html`, `assets/js/site-nav.js`, the inline script in `layouts/partials/custom/head-end.html`, `custom.css` (“Desktop navigation burger”) |
-| Institution links (Aleph, FBK) move from the header to the page footer on phones | `layouts/partials/custom/footer.html`, `custom.css` (“Institutional logos”); a menu item takes part when it has `mobileFooter: true` in `hugo.yaml` |
-| Inter font, self-hosted | `static/fonts/inter/`, `assets/css/fonts.css`; the family is set in `custom.css` (`--hx-font-sans`) |
-| Site title in regular weight, not bold | `.site-title` in `custom.css` |
-| Header across the full screen, page content `wide` (90rem) | `params.navbar.width` and `params.page.width` in `hugo.yaml` |
-| Short crossfade between pages | `@view-transition` in `custom.css` |
-| Stylesheets never served stale by the dev server | `layouts/_partials/head.html` (adds a content hash `?v=` to the development stylesheet links) |
-| Zoomable diagram cards | see [Diagrams](#diagrams) |
-
-Two files are copies of Hextra v0.13.0 templates with small changes: `layouts/_partials/head.html` and `layouts/_partials/navbar-title.html`. Each says at the top what it changes. If you upgrade Hextra, copy the new upstream file and apply the change again.
-
-### Header links and icons
-
-Header links are the `menus.main` entries in `hugo.yaml`. An entry with `params.icon` shows the icon of that name from `data/icons.yaml` (Aleph and FBK logos, white and colour). To add an icon, add a line `name: <svg …>…</svg>` to `data/icons.yaml`. Use `fill="currentColor"` or white so it shows on the blue header. Then point a menu entry at it.
-
-The phone layout hides the institution logos in the header by their title. If you add an institution link with `mobileFooter: true`, also add its name to the two `nav > a:is([title="Aleph"], …)` selectors in `custom.css`.
+- **Same version on your computer:** `hugo mod get -u github.com/mscuro-fbk/aleph-theme`
+- **Change a part of it:** copy its file from the theme to the same path here. Your copy wins but no longer gets updates, so prefer `assets/css/custom.css` where that is enough.
+- `layouts/_partials/navbar-title.html` is such a copy: the theme's file plus the ballot mark. If the theme changes that file, copy it again and put the mark back.
+- Header links are `menus.main` in `hugo.yaml`; their icons come from the theme's `data/icons.yaml`.
 
 ## Diagrams
 
@@ -121,7 +103,7 @@ The SVGs are generated by small Python scripts, not drawn by hand. Each SVG carr
 | Path | What |
 | --- | --- |
 | `tools/diagrams/diagram.py` | Drawing helpers: the `D` class, `rich()`, `write_card()`. Import it; do not run it directly. |
-| `tools/diagrams/voting.py` | Generates the “Voting phases” card on the Protocol Description page (one view per phase, one detail per actor). Messages and positions are in `MSGS` and `ACTORS`; phase colours in `custom.css` (“Voting diagram”). |
+| `tools/diagrams/voting.py` | Generates the “Voting phases” card on the Protocol Description page (one view per phase, one detail per actor). Messages and positions are in `MSGS` and `ACTORS`; phase colours in `custom.css`. |
 | `tools/diagrams/example.py` | Generates the example card. Copy this script to start a new card. |
 | `tools/diagrams/make_symbol_font.py` | Rebuilds `static/fonts/inter/inter-symbols.woff2` (run it only if you need new symbols, see below) |
 | `assets/diagrams/<card>/` | Generated: `card.json`, `overview.svg`, one `<step>.svg` per step |
@@ -209,7 +191,7 @@ d.node(104, 182, 120, 36, "fs", "T_{FS}", step="fs", extra=(
 ### Text and symbols
 
 - `rich()` is applied to every label. `x_{i}` gives a subscript, `2^{128}` a superscript, and two or more spaces become an em space (SVG would otherwise collapse them). This keeps gaps in lists such as `"① R  ② pk  →  c"`.
-- Inter covers Latin, Greek, ① – ⑳, arrows (← → ↔), ≤ ≥ ≈ ≠, ‖ and primes. The extra symbols come from `inter-symbols.woff2`. Not covered: ⇄, ∈, blackboard bold (𝔾, ℤ). Write ↔, “in”, “Z_{q}” instead, or add the code points to `RANGES` in `make_symbol_font.py`. Then run it (it needs the system Inter, the `fonts-inter` package on Debian/Ubuntu) and copy the printed `unicode-range` into the last `@font-face` in `assets/css/fonts.css`.
+- Inter covers Latin, Greek, ① – ⑳, arrows (← → ↔), ≤ ≥ ≈ ≠, ‖ and primes. The extra symbols come from `inter-symbols.woff2`. Not covered: ⇄, ∈, blackboard bold (𝔾, ℤ). Write ↔, “in”, “Z_{q}” instead, or add the code points to `RANGES` in `make_symbol_font.py`. Then run it (it needs the system Inter, the `fonts-inter` package on Debian/Ubuntu) and copy the printed `unicode-range` into the `@font-face` at the top of `assets/css/diagram-card.css`.
 - Avoid combining accents (r̃, B̄, g̃): Inter renders them badly. Use primes (r′) or another letter. Precomposed letters (Â, Ā) are fine.
 - Little bold: step names and lane titles only.
 

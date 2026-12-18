@@ -5,7 +5,7 @@ cut from the full Inter 4 Regular (Debian/Ubuntu package fonts-inter, OFL).
 
     python3 tools/diagrams/make_symbol_font.py
 
-assets/css/fonts.css declares it as "Inter Variable" with the same unicode-range.
+assets/css/diagram-card.css declares it as "Inter Variable" with the same unicode-range.
 """
 import os
 from fontTools import subset

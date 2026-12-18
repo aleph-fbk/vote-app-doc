@@ -1,3 +1,14 @@
+/* Symbols the diagrams use that the theme's Inter subsets leave out (circled
+   numbers, arrows, ≤ ≥ ≈, ‖, wide spaces); built by tools/diagrams/make_symbol_font.py */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/inter/inter-symbols.woff2) format('woff2');
+  unicode-range: U+2002-2003,U+2009,U+2016,U+2032-2033,U+2190-2195,U+2248,U+2260,U+2264-2265,U+2460-2473,U+27F5-27F7;
+}
+
 /* Expandable diagram cards (layouts/shortcodes/diagram-card.html).
    Palette: Okabe & Ito, "Color Universal Design" (2008): hues that stay
    distinct for most colour-blind readers. Light tints fill, full hues stroke. */

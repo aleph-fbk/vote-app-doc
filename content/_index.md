@@ -1,13 +1,12 @@
 ---
 title: 'Vote App'
+description: 'An electronic voting system for secure, verifiable and coercion-resistant remote voting.'
+layout: landing
 cascade:
   type: docs
   math: true
   breadcrumbs: false
 ---
-## Overview
-Vote App aims to develop an electronic voting system that supports secure, verifiable, and coercion-resistant remote voting.
-
 ## Resources
 
 The main components developed within the project are available as open-source software:

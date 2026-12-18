@@ -1,0 +1,27 @@
+# Publishes this site on GitHub Pages with the newest release of the Aleph theme:
+# on every push to main, and once a week so a quiet site gets theme updates too.
+# The steps themselves are in the theme's repository.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays, 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    uses: mscuro-fbk/aleph-theme/.github/workflows/publish.yaml@v1
+    # To stay on one version of the theme:
+    # with:
+    #   theme-version: v1.0.0

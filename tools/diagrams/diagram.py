@@ -58,9 +58,23 @@ text{{font-family:'Inter Embedded',Inter,'Helvetica Neue',Helvetica,Arial,sans-s
 # An <img> SVG cannot load the page's web fonts, so the static copies carry their
 # own Inter: the site's woff2 files (latin, latin-ext, greek, symbols) subset to
 # the characters each picture uses, base64-embedded. A few KB per picture.
-FONTS = [os.path.join(SITE, "static", "fonts", "inter", f) for f in (
-    "inter-latin-wght-normal.woff2", "inter-latin-ext-wght-normal.woff2",
-    "inter-greek-wght-normal.woff2", "inter-symbols.woff2")]
+def _font(name):
+    """A font file from this site's static/fonts/inter/, or else from the theme's
+    (Hugo keeps modules in its cache: `hugo config mounts` says where)."""
+    path = os.path.join(SITE, "static", "fonts", "inter", name)
+    if os.path.exists(path):
+        return path
+    import subprocess
+    out = subprocess.run(["hugo", "config", "mounts"], cwd=SITE, capture_output=True, text=True).stdout
+    for d in re.findall(r'"dir": "([^"]+)"', out):
+        p = os.path.join(d, "static", "fonts", "inter", name)
+        if os.path.exists(p):
+            return p
+    raise FileNotFoundError(f"{name}: not in static/fonts/inter/ nor in the theme")
+
+
+FONTS = ("inter-latin-wght-normal.woff2", "inter-latin-ext-wght-normal.woff2",
+         "inter-greek-wght-normal.woff2", "inter-symbols.woff2")
 
 
 def embedded_fonts(svg):
@@ -71,7 +85,7 @@ def embedded_fonts(svg):
     text = unescape(re.sub(r"<[^>]+>", "", re.sub(r"<style>.*?</style>", "", svg, flags=re.S)))
     left = {ord(c) for c in text if not c.isspace() or c in "\u2002\u2003\u2009"} | {0x20}
     out = []
-    for path in FONTS:
+    for path in map(_font, FONTS):
         cmap = TTFont(path).getBestCmap()
         cps = sorted(c for c in left if c in cmap)
         if not cps:
