@@ -24,6 +24,9 @@ module:
 
 params:
   description: Documentation of Vote App, an electronic voting system for secure, verifiable and coercion-resistant remote voting.
+  home:
+    # the ballot, instead of the Aleph logo, on the homepage masthead (data/icons.yaml)
+    mark: vote-ballot-white
   navbar:
     # the ballot mark is drawn in layouts/_partials/navbar-title.html instead
     displayLogo: false
