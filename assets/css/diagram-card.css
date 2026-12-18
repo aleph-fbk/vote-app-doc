@@ -1,5 +1,5 @@
 /* Symbols the diagrams use that the theme's Inter subsets leave out (circled
-   numbers, arrows, ≤ ≥ ≈, ‖, wide spaces); built by tools/diagrams/make_symbol_font.py */
+   numbers, arrows, ≤ ≥ ≈, ‖, wide spaces); built by ../diagram-cards/make_symbol_font.py */
 @font-face {
   font-family: 'Inter Variable';
   font-style: normal;

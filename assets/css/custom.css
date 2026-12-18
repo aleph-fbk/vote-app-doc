@@ -1,6 +1,6 @@
 /* This site's own styles, loaded after the Aleph theme's. */
 
-/* --- Voting diagram (tools/diagrams/voting.py): one colour per phase ---------
+/* --- Voting diagram (../diagram-cards/voting.py): one colour per phase ---------
    The phases reuse the diagram-card palette (assets/css/diagram-card.css), so
    light and dark mode follow it: 1 green (step), 2 blue (circuit), 3 purple
    (transcript), 4 vermillion (private), 5 amber (proof). */
