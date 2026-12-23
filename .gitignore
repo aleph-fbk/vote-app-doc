@@ -1,9 +1,6 @@
-*.test
-imports.*
-dist/
-public/
-.DS_Store 
-resources/
-node_modules/
-.hugo_build.lock
+/.quarto/
+/_site/
+
+**/*.quarto_ipynb
 __pycache__/
+.DS_Store

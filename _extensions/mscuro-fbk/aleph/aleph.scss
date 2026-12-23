@@ -1,0 +1,109 @@
+/*-- scss:defaults --*/
+
+// !default everywhere: Quarto puts the dark layer's defaults before these,
+// so they must not overwrite them
+// FBK blue header, as in the Hugo theme; greys tuned for AA contrast on white
+$primary: #0060ac !default;
+$link-color: #0060ac !default;
+$text-muted: #5e6873 !default;
+$body-secondary: $text-muted !default;
+$code-block-bg: #f1f4f7 !default;
+$navbar-bg: #0060ac !default;
+$navbar-fg: #ffffff !default;
+$navbar-hl: #ffffff !default;
+$border-color: #e3e7eb !default;
+$footer-fg: $text-muted !default;
+$mermaid-edge-color: $text-muted !default;  // arrows and their labels, readable in both modes
+$aleph-masthead-bg: #0060ac !default;
+
+// One font in both modes: Inter, shipped with the theme (fonts/), instead of
+// cosmo's Source Sans from Google Fonts, which each mode's stylesheet loads on
+// its own, so switching mode showed a fallback font until it arrived.
+$web-font-path: false !default;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !default;
+
+/*-- scss:rules --*/
+@import "icons";
+
+// Header
+.navbar :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: none; }
+// Aleph and FBK logos as header links (navbar items with these hrefs):
+// the text stays for screen readers, the logo is drawn in its place
+.navbar a.nav-link:is([href^="https://aleph.fbk.eu"], [href^="https://www.fbk.eu"]) {
+  display: flex; align-items: center;
+  .menu-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  &::before { content: ""; display: block; width: 1.25rem; height: 1.5rem; background: center / contain no-repeat; }
+}
+.navbar a.nav-link[href^="https://aleph.fbk.eu"]::before { background-image: $aleph-icon; }
+.navbar a.nav-link[href^="https://www.fbk.eu"]::before { background-image: $fbk-icon; width: 1.9rem; }
+.navbar a.nav-link[href^="https://aleph.fbk.eu"]::before { height: 1.35rem; }
+.navbar .bi-github { font-size: 1.15rem; }
+// header links centred on the bar like the other items
+.navbar .navbar-nav > li { display: flex; align-items: center; }
+// phones: in the opened menu the links are a row of icons, as on wide screens
+@media (max-width: 991.98px) {
+  .navbar-collapse .navbar-nav { flex-direction: row; align-items: center; padding: .25rem 0 .75rem; }
+}
+
+// Text
+h2 { font-weight: 600; margin-top: 2.5rem; border-bottom: 0; }
+h3 { font-weight: 600; margin-top: 1.75rem; }
+.tikz svg { max-width: 100%; height: auto; }
+// pictures: never wider than the text (raw <img> tags get no Bootstrap class)
+main.content img { max-width: 100%; height: auto; }
+// drawn for a dark page (light lines on transparent): inverted on the light theme only
+.dark-invertible { filter: invert(1); }
+
+// Home page: the blue header runs on into a masthead with the title, the
+// description and a large mark, as in the Hugo theme's landing layout
+.aleph-masthead { background: $aleph-masthead-bg; color: #fff; margin-top: 0; margin-bottom: 3rem; }
+.aleph-masthead + * { margin-top: 0; }
+.aleph-masthead .aleph-mark p { margin: 0; }
+.aleph-masthead .aleph-inner { display: flex; align-items: center; justify-content: space-between; gap: 4rem; padding-block: 3.5rem; }
+.aleph-masthead .aleph-intro .aleph-title { color: #fff; font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; max-width: 18ch; margin: 0; border: 0; text-wrap: balance; }
+.aleph-masthead .aleph-intro p { font-size: 1.25rem; line-height: 1.5; max-width: 36rem; margin: 1.25rem 0 0; }
+.aleph-masthead .aleph-mark { flex: none; }
+.aleph-masthead .aleph-mark img { display: block; height: 13rem; width: auto; }
+// Masthead buttons: a white one for the main action, an outlined one beside it
+.aleph-masthead .aleph-intro p:has(.aleph-btn) { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.aleph-btn { display: inline-block; padding: .55rem 1.2rem; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: .4rem; color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.aleph-btn:hover { color: #fff; border-color: #fff; background: rgba(255, 255, 255, .1); }
+.aleph-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.aleph-btn.aleph-btn-primary { background: #fff; border-color: #fff; color: $aleph-masthead-bg; }
+.aleph-btn.aleph-btn-primary:hover { background: rgba(255, 255, 255, .88); color: $aleph-masthead-bg; }
+.aleph-inner { max-width: 76rem; margin-inline: auto; padding-inline: 3rem; }
+// running text keeps a readable measure; the card grids use the full width
+// (Quarto wraps each h2 and what follows it in a section)
+.aleph-home-body :is(p, ul, ol, .callout):not(.aleph-cards *, .callout *) { max-width: 52rem; }
+.aleph-home-body > section:first-child > h2 { margin-top: 0; }
+.aleph-home-body { padding-bottom: 2rem; }
+@media (max-width: 767.98px) {
+  .aleph-inner { padding-inline: 1.5rem; }
+  .aleph-masthead .aleph-inner { padding-block: 3rem; }
+  .aleph-masthead .aleph-mark { display: none; }
+}
+// Section cards: a row of bordered boxes, three to a line on wide screens
+.aleph-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 1.25rem 0 2rem; }
+.aleph-cards > p { display: contents; }  // cards on consecutive lines are still separate boxes
+.aleph-cards .aleph-card { display: block; height: 100%; padding: 1.25rem 1.4rem; border: 1px solid $border-color; border-radius: .5rem; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.aleph-cards .aleph-card:hover, .aleph-cards .aleph-card:focus-visible { border-color: $primary; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+.aleph-cards .aleph-card strong { display: block; font-weight: 600; color: $body-color; }
+.aleph-cards .aleph-card .aleph-card-icon { display: block; margin-bottom: .6rem; color: $primary; font-size: 1.5rem; line-height: 1; }
+.aleph-cards.aleph-repos .aleph-card .aleph-card-icon { color: $text-muted; font-size: 1.25rem; }
+.aleph-cards.aleph-repos .aleph-card strong { font-family: $font-family-monospace; font-size: .925rem; }
+.aleph-cards .aleph-card span:not(.bi) { display: block; margin-top: .3rem; color: $text-muted; font-size: .925rem; line-height: 1.5; }
+
+// Quarto's own markup. The rules below use class names and ids that Quarto
+// may rename: look at them after an upgrade. If one stops matching, the page
+// goes back to Quarto's look and nothing else breaks. Keep this list short.
+// - light/dark switch: a sun or a moon instead of Quarto's toggle
+.navbar .quarto-color-scheme-toggle .bi::before { font-family: bootstrap-icons; background-image: none !important; width: auto; height: auto; color: $navbar-fg; font-size: 1.1rem; line-height: 1; vertical-align: -.15em; }
+.navbar .quarto-color-scheme-toggle:not(.alternate) .bi::before { content: "\F5A1"; }  // sun
+.navbar .quarto-color-scheme-toggle.alternate .bi::before { content: "\F497"; }  // moon
+// - current page in the sidebar and current section in the contents
+.sidebar-navigation .sidebar-item a.active, .sidebar nav[role="doc-toc"] a.active { font-weight: 600; }
+// - homepage: no empty title block, so the masthead meets the header
+body:has(.aleph-masthead) #title-block-header { display: none; }
+body:has(.aleph-masthead) #quarto-document-content { grid-column: screen-start / screen-end; }
+body:has(.aleph-masthead) :is(#quarto-content, #quarto-document-content) { margin-top: 0; padding-top: 0; }

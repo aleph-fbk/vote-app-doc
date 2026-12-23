@@ -1,0 +1,70 @@
+/* What surrounds the drawing of the voting diagram, and the dark colours; the drawing's
+   own styles and the light colours are in voting-diagram.svg. Colour always means a
+   phase: the buttons, the arrows, the message list and the phase names in the text. */
+:root { --vote-tint: 5%; }
+body.quarto-dark {
+  --vote-1: #4cd4aa; --vote-2: #73baff; --vote-3: #f593c7; --vote-4: #ffa268; --vote-5: #f6c55a;
+  --vote-ink: #e8f1fb; --vote-muted: #b7c8da; --vote-line: #324050;
+  --vote-card: #141a22; --vote-box: #1b2532; --vote-edge: #9db1c8; --vote-tint: 14%;
+}
+:is(.phase-1, .phase-2, .phase-3, .phase-4, .phase-5) { --c-bg: color-mix(in srgb, var(--c) var(--vote-tint), var(--vote-card)); }
+/* the phase names in the text, which are links */
+a:is(.phase-1, .phase-2, .phase-3, .phase-4, .phase-5) { color: var(--c); font-weight: inherit; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+.vote {
+  container-type: inline-size; margin: 1.5rem 0; padding: 0 1.25rem; scroll-margin-top: 5rem;
+  color: var(--vote-ink); background: var(--vote-card); border: 1px solid var(--vote-line);
+}
+.vote:fullscreen { overflow: auto; margin: 0; }
+
+/* phase buttons */
+.vote-head { display: flex; align-items: center; gap: .75rem; padding: .9rem 0; border-bottom: 1px solid var(--vote-line); }
+.vote-phases { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: .25rem; }
+.vote button { color: var(--vote-ink); background: none; border: 1px solid transparent; font-size: .85rem; }
+.vote-phases button {
+  --line: var(--c, var(--vote-muted)); height: 2.5rem; padding: 0 .3rem; white-space: nowrap;
+  border-bottom: 2px solid var(--vote-line);
+}
+.vote-phases button:hover { background: var(--c-bg, var(--vote-box)); }
+.vote-phases button[aria-pressed="true"] { font-weight: 600; background: var(--c-bg, var(--vote-box)); border-bottom-color: var(--line); }
+.vote-tag {
+  display: inline-block; min-width: 1.4rem; margin-right: .45rem; padding: .2rem .3rem; text-align: center;
+  font-size: .8rem; font-weight: 600; line-height: 1; color: var(--c); background: var(--c-bg); border: 1px solid;
+}
+.vote-phases button[aria-pressed="true"] .vote-tag { color: var(--vote-card); background: var(--c); border-color: var(--c); }
+.vote .vote-full { flex: none; width: 2.25rem; height: 2.25rem; border-color: var(--vote-line); }
+.vote .vote-full:hover { background: var(--vote-box); }
+.vote button:focus-visible { outline: 2px solid var(--vote-ink); outline-offset: 2px; }
+
+/* the drawing */
+.vote-drawing { overflow-x: auto; padding: 1.25rem 0 .75rem; }
+.vote-drawing svg { display: block; width: 100%; min-width: 800px; max-width: 1040px; height: auto; margin: auto; }
+.vote:fullscreen .vote-drawing svg { max-width: 150vh; }
+.vote .message.faded polyline { stroke: var(--vote-line); marker: none; }
+.vote .message.faded text { visibility: hidden; }
+.vote .actor { cursor: pointer; outline: none; }
+.vote .actor.faded rect { fill: none; stroke: var(--vote-line); }
+.vote .actor.faded text { fill: var(--vote-muted); font-weight: 400; }
+.vote .actor:hover rect { stroke-width: 2.4; }
+.vote .actor[aria-pressed="true"] rect { fill: var(--vote-card); stroke: var(--vote-ink); stroke-width: 2.4; }
+.vote .actor:focus-visible rect { stroke: var(--vote-ink); stroke-width: 3; }
+
+/* the messages of the selected phase or actor */
+.vote .vote-about { margin: 0; padding: .75rem 0; font-size: .9rem; color: var(--vote-muted); }
+.vote-messages { width: 100%; margin-bottom: 1rem; font-size: .875rem; }
+.vote-messages :is(th, td) { padding: .45rem .6rem; color: var(--vote-ink); border-top: 1px solid var(--vote-line); vertical-align: baseline; }
+.vote-messages th { font-weight: 600; color: var(--vote-muted); background: var(--vote-box); }
+.vote-messages :is(th, td):not(:last-child) { width: 1%; white-space: nowrap; }
+.vote-messages .vote-tag { min-width: 2rem; margin: 0; }
+
+@container (max-width: 50rem) { .vote-phases { grid-template-columns: repeat(3, 1fr); } }
+@container (max-width: 30rem) {
+  .vote .vote-full { display: none; }
+  .vote-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vote-phases button { padding: 0; font-size: .8rem; }
+  .vote-phases .vote-tag { margin-right: .3rem; }
+  .vote-messages thead { display: none; }
+  .vote-messages tr:not([hidden]) { display: grid; grid-template-columns: 3rem 1fr; padding: .5rem 0; border-top: 1px solid var(--vote-line); }
+  .vote-messages td:nth-child(n) { width: auto; padding: .1rem 0; border: 0; white-space: normal; }
+  .vote-messages td:first-child { grid-row: span 2; }
+}

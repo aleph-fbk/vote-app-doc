@@ -1,0 +1,50 @@
+---
+pagetitle: "Vote App"
+page-layout: full
+toc: false
+sidebar: false
+---
+
+::::: {.aleph-masthead .column-screen}
+:::: {.aleph-inner}
+::: {.aleph-intro}
+```{=html}
+<p class="aleph-title" role="heading" aria-level="1">Vote App</p>
+```
+
+An electronic voting system for secure, verifiable and coercion-resistant remote voting.
+
+[Read the protocol](protocol/index.qmd){.aleph-btn .aleph-btn-primary} [Source code](#source-code){.aleph-btn}
+:::
+
+[![](assets/vote-ballot-white.svg){fig-alt=""}]{.aleph-mark}
+::::
+:::::
+
+::::: {.column-screen}
+:::: {.aleph-inner .aleph-home-body}
+## Documentation
+
+::: {.aleph-cards}
+{{< card "Protocol Description" href=protocol/index.qmd icon=diagram-3 text="The voting protocol, phase by phase." >}}
+
+{{< card "Web Bulletin Board" href=bulletin_board/index.qmd icon=clipboard-check text="The public board where election data is published and checked." >}}
+
+{{< card "Performance Evaluation" href=performance/index.qmd icon=speedometer2 text="How long each operation takes, measured." >}}
+:::
+
+## Source code {#source-code}
+
+The main components developed within the project are open source.
+
+::: {.aleph-cards .aleph-repos}
+{{< card "wbb_voting" href=https://github.com/aleph-fbk/wbb_voting icon=github text="The public bulletin board, used to publish and retrieve election data in a verifiable way." >}}
+
+{{< card "pet-crypto-primitives-rs" href=https://github.com/aleph-fbk/pet-crypto-primitives-rs icon=github text="Rust implementation of the cryptographic primitives used by the protocol." >}}
+
+{{< card "evoting-rs" href=https://github.com/aleph-fbk/evoting-rs icon=github text="Rust implementation of the core e-voting protocol and its main operations." >}}
+:::
+
+The research project behind it, its goals and its context are described on the [iVoting eID project page](https://aleph.fbk.eu/projects/iVoting_eID/).
+::::
+:::::

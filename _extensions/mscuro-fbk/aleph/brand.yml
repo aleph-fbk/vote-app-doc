@@ -1,0 +1,12 @@
+# Inter, shipped with the theme: Quarto copies the files into the site and
+# writes the @font-face rules. Paths are relative to this file.
+typography:
+  fonts:
+    - family: Inter
+      source: file
+      files:
+        - path: fonts/InterVariable.woff2
+          weight: 100..900
+        - path: fonts/InterVariable-Italic.woff2
+          weight: 100..900
+          style: italic

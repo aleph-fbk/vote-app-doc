@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="group" aria-label="Vote App: the messages between the actors, phase by phase">
+<!-- The voting diagram. Edit this file by hand; open it in a browser to check it.
+
+     An actor is a box: <desc> is the text shown when it is selected, and its id is
+     "voting-" plus the short name that the messages use.
+     A message is an arrow: phase-N gives its phase and colour, data-from and data-to
+     its actors, <title> its text. The line goes through its points in order. An arrow
+     in both directions also has data-both and marker-start.
+     The buttons and the message list around the drawing are made from this file. -->
+<style>
+  /* light colours; the dark ones are in voting-diagram.css */
+  :root {
+    --vote-1: #286f5c; --vote-2: #316a9a; --vote-3: #964271; --vote-4: #b45819; --vote-5: #8a600c;
+    --vote-ink: #192630; --vote-muted: #485660; --vote-line: #d4dadd;
+    --vote-card: #fff; --vote-box: #f6f7f8; --vote-edge: #64737d;
+  }
+  .phase-1 { --c: var(--vote-1); }
+  .phase-2 { --c: var(--vote-2); }
+  .phase-3 { --c: var(--vote-3); }
+  .phase-4 { --c: var(--vote-4); }
+  .phase-5 { --c: var(--vote-5); }
+  .message polyline { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linejoin: round; }
+  .message text { fill: var(--c); font: 600 12px Inter, sans-serif; }
+  marker path { fill: var(--c); }
+  .actor rect { fill: var(--vote-box); stroke: var(--vote-edge); stroke-width: 1.2; }
+  .actor text { fill: var(--vote-ink); font: 600 13px Inter, sans-serif; text-anchor: middle; }
+  .actor .role { fill: var(--vote-muted); font-weight: 400; font-size: 11px; }
+</style>
+
+<!-- arrowheads, one per phase colour -->
+<defs>
+  <marker id="arrow-1" class="phase-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z"/></marker>
+  <marker id="arrow-2" class="phase-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z"/></marker>
+  <marker id="arrow-3" class="phase-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z"/></marker>
+  <marker id="arrow-4" class="phase-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z"/></marker>
+  <marker id="arrow-5" class="phase-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1.5 L9.5,5 L0.5,8.5 L2.5,5 Z"/></marker>
+</defs>
+
+<!-- phase 1: Setup -->
+<g class="message phase-1" data-from="tt" data-to="er">
+  <title>send the vote encryption public key</title>
+  <polyline points="770,372 770,438 110,438 110,412" marker-end="url(#arrow-1)"/>
+  <text x="440" y="433" text-anchor="middle">1a</text>
+</g>
+<g class="message phase-1" data-from="rt" data-to="er">
+  <title>send the registration public key</title>
+  <polyline points="110,202 110,360" marker-end="url(#arrow-1)"/>
+  <text x="116" y="285">1b</text>
+</g>
+<g class="message phase-1" data-from="er" data-to="wbb">
+  <title>publish the number of eligible voters and the election public keys</title>
+  <polyline points="40,386 20,386 20,52" marker-end="url(#arrow-1)"/>
+  <text x="26" y="280">1c</text>
+</g>
+<g class="message phase-1" data-from="wbb" data-to="rt">
+  <title>get the election public keys and the number of eligible voters</title>
+  <polyline points="75,52 75,150" marker-end="url(#arrow-1)"/>
+  <text x="81" y="105">1d</text>
+</g>
+<g class="message phase-1" data-from="rt" data-to="wbb">
+  <title>publish the public ACCs (public parts of the voting credentials)</title>
+  <polyline points="145,150 145,52" marker-end="url(#arrow-1)"/>
+  <text x="151" y="105">1e</text>
+</g>
+
+<!-- phase 2: Enrollment -->
+<g class="message phase-2" data-from="wbb" data-to="vd">
+  <title>get the election public keys</title>
+  <polyline points="375,52 375,150" marker-end="url(#arrow-2)"/>
+  <text x="381" y="105">2a</text>
+</g>
+<g class="message phase-2" data-from="voter" data-to="vd">
+  <title>authenticate (eID)</title>
+  <polyline points="385,350 385,230" marker-end="url(#arrow-2)"/>
+  <text x="389" y="315">2b</text>
+</g>
+<g class="message phase-2" data-from="vd" data-to="er">
+  <title>authentication; the Electoral Roll checks eligibility</title>
+  <polyline points="360,215 300,215 300,386 180,386" marker-end="url(#arrow-2)"/>
+  <text x="306" y="300">2c</text>
+</g>
+<g class="message phase-2" data-from="rt" data-to="vd" data-both="">
+  <title>authenticated delivery of the voter's ACC</title>
+  <polyline points="180,168 360,168" marker-end="url(#arrow-2)" marker-start="url(#arrow-2)"/>
+  <text x="270" y="162" text-anchor="middle">2d</text>
+</g>
+<g class="message phase-2" data-from="vd" data-to="voter" data-both="">
+  <title>display and verify the PIN</title>
+  <polyline points="420,230 420,350" marker-end="url(#arrow-2)" marker-start="url(#arrow-2)"/>
+  <text x="424" y="270">2e</text>
+</g>
+
+<!-- phase 3: Credentials -->
+<g class="message phase-3" data-from="voter" data-to="vd">
+  <title>request a PIN reminder, or set up a ruse PIN</title>
+  <polyline points="490,350 490,230" marker-end="url(#arrow-3)"/>
+  <text x="494" y="270">3a</text>
+</g>
+<g class="message phase-3" data-from="rt" data-to="vd" data-both="">
+  <title>authenticated delivery of the PIN reminder or ruse PIN</title>
+  <polyline points="180,190 360,190" marker-end="url(#arrow-3)" marker-start="url(#arrow-3)"/>
+  <text x="270" y="206" text-anchor="middle">3b</text>
+</g>
+<g class="message phase-3" data-from="vd" data-to="voter" data-both="">
+  <title>display and verify the PIN reminder or ruse PIN</title>
+  <polyline points="455,230 455,350" marker-end="url(#arrow-3)" marker-start="url(#arrow-3)"/>
+  <text x="459" y="315">3c</text>
+</g>
+
+<!-- phase 4: Voting -->
+<g class="message phase-4" data-from="voter" data-to="vd">
+  <title>vote with the valid or a ruse PIN</title>
+  <polyline points="525,350 525,230" marker-end="url(#arrow-4)"/>
+  <text x="529" y="315">4a</text>
+</g>
+<g class="message phase-4" data-from="vd" data-to="vd">
+  <title>encrypt the vote</title>
+  <polyline points="440,150 440,122 510,122 510,150" marker-end="url(#arrow-4)"/>
+  <text x="475" y="116" text-anchor="middle">4b</text>
+</g>
+<g class="message phase-4" data-from="vd" data-to="bb">
+  <title>send the encrypted ballot</title>
+  <polyline points="560,202 600,202 600,256 630,256" marker-end="url(#arrow-4)"/>
+  <text x="580" y="196" text-anchor="middle">4c</text>
+</g>
+<g class="message phase-4" data-from="bb" data-to="wbb">
+  <title>publish the hash of the encrypted ballot</title>
+  <polyline points="660,230 660,52" marker-end="url(#arrow-4)"/>
+  <text x="654" y="105" text-anchor="end">4d</text>
+</g>
+
+<!-- phase 5: Tallying -->
+<g class="message phase-5" data-from="bb" data-to="wbb">
+  <title>publish the encrypted ballots</title>
+  <polyline points="720,230 720,52" marker-end="url(#arrow-5)"/>
+  <text x="726" y="105">5a</text>
+</g>
+<g class="message phase-5" data-from="wbb" data-to="tt">
+  <title>get the encrypted ballots</title>
+  <polyline points="790,52 790,320" marker-end="url(#arrow-5)"/>
+  <text x="796" y="185">5b</text>
+</g>
+<g class="message phase-5" data-from="tt" data-to="tt">
+  <title>tally: mix, set aside duplicate, malformed and invalid ballots, count</title>
+  <polyline points="820,372 820,402 860,402 860,372" marker-end="url(#arrow-5)"/>
+  <text x="840" y="416" text-anchor="middle">5c</text>
+</g>
+<g class="message phase-5" data-from="tt" data-to="wbb">
+  <title>publish the election result with proofs of correctness</title>
+  <polyline points="860,320 860,52" marker-end="url(#arrow-5)"/>
+  <text x="854" y="185" text-anchor="end">5d</text>
+</g>
+
+<!-- actors -->
+<g class="actor" id="voting-wbb">
+  <desc>The authoritative public record of the election. Only authorised entities can publish on it, anyone can read it, and nothing published can be deleted or altered.</desc>
+  <rect x="8" y="8" width="884" height="44" rx="2"/>
+  <text x="450" y="27">Web Bulletin Board</text>
+  <text x="450" y="42" class="role">public service</text>
+</g>
+<g class="actor" id="voting-rt">
+  <desc>Authorities that hold a private database. Together they generate a voting credential for every eligible voter, publish its public part, and deliver it (and PIN reminders or ruse PINs) to the device.</desc>
+  <rect x="40" y="150" width="140" height="52" rx="2"/>
+  <text x="110" y="173">Registration Tellers</text>
+  <text x="110" y="188" class="role">authority</text>
+</g>
+<g class="actor" id="voting-er">
+  <desc>Checks that a user is eligible, assigns a pseudonymous identifier and issues the single-use tokens needed to cast ballots.</desc>
+  <rect x="40" y="360" width="140" height="52" rx="2"/>
+  <text x="110" y="383">Electoral Roll</text>
+  <text x="110" y="398" class="role">authority</text>
+</g>
+<g class="actor" id="voting-vd">
+  <desc>The voter's app: it fetches the election keys, receives the credential, shows and verifies PINs, encrypts the ballot and casts it.</desc>
+  <rect x="360" y="150" width="200" height="80" rx="2"/>
+  <text x="460" y="187">Voting Device</text>
+  <text x="460" y="202" class="role">voter's app</text>
+</g>
+<g class="actor" id="voting-voter">
+  <desc>An eligible voter. They authenticate with eID, verify their PIN, can set up ruse PINs against a coercer, and vote. Re-voting is allowed: only the last ballot cast with the valid PIN counts.</desc>
+  <rect x="370" y="350" width="180" height="60" rx="2"/>
+  <text x="460" y="377">Voter</text>
+  <text x="460" y="392" class="role">user</text>
+</g>
+<g class="actor" id="voting-bb">
+  <desc>Verify cast IDs, collect encrypted ballots, check that they are well formed and timestamp them on the WBB.</desc>
+  <rect x="630" y="230" width="120" height="52" rx="2"/>
+  <text x="690" y="253">Ballot Boxes</text>
+  <text x="690" y="268" class="role">authority</text>
+</g>
+<g class="actor" id="voting-tt">
+  <desc>Authorities that hold a private database. After the voting period they verifiably mix the ballots, set aside duplicate, malformed and invalid ones, count the rest and publish the result with proofs of correctness.</desc>
+  <rect x="750" y="320" width="130" height="52" rx="2"/>
+  <text x="815" y="343">Tabulation Tellers</text>
+  <text x="815" y="358" class="role">authority</text>
+</g>
+</svg>

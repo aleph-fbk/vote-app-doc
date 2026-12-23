@@ -1,0 +1,54 @@
+title: Aleph
+author: Mario Scuro (Aleph, Fondazione Bruno Kessler)
+version: 1.0.0
+quarto-required: ">=2.0.0"
+contributes:
+  # {{< card >}}, for the homepage
+  shortcodes:
+    - card.lua
+  # what every Aleph site shares, used with `project: type: aleph`; a site's
+  # own _quarto.yml adds to the lists here and overrides the single values
+  project:
+    project:
+      type: website
+      output-dir: _site
+      # Quarto renders .md pages only when asked to
+      render: ["**/*.qmd", "**/*.md"]
+    diagnostics:
+      Q-5-13:
+        level: off
+        reason: "a site may have only .md or only .qmd pages"
+    website:
+      navbar:
+        right:
+          # links to these two addresses are drawn as the Aleph and FBK logos
+          - text: Aleph
+            href: https://aleph.fbk.eu
+          - text: FBK
+            href: https://www.fbk.eu
+      # previous/next links at the bottom of each page
+      page-navigation: true
+      # search box in the header
+      search:
+        location: navbar
+        type: textbox
+      sidebar:
+        style: docked
+      page-footer:
+        left: "[Aleph](https://aleph.fbk.eu), Applied Cryptography, [Fondazione Bruno Kessler](https://www.fbk.eu) · Via Sommarive 18, 38123 Povo, Trento"
+    # the font files
+    brand: brand.yml
+    format:
+      html:
+        theme:
+          light: [cosmo, aleph.scss]
+          dark: [cosmo, aleph.scss, aleph-dark.scss]
+        toc: true
+        # start in the reader's system light/dark mode; the sun/moon switch overrides it
+        respect-user-color-scheme: true
+        syntax-highlighting: a11y
+        code-overflow: wrap
+        link-external-newwindow: true
+        language:
+          section-title-footnotes: Notes
+          search-text-placeholder: Search

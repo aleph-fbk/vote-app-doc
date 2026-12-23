@@ -1,13 +1,9 @@
-# Publishes this site on GitHub Pages with the newest release of the Aleph theme:
-# on every push to main, and once a week so a quiet site gets theme updates too.
-# The steps themselves are in the theme's repository.
+# Publishes the site on GitHub Pages on every push to main.
 name: Publish
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 4 * * 1"   # Mondays, 04:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -20,8 +16,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
-    uses: mscuro-fbk/aleph-theme/.github/workflows/publish.yaml@v1
-    # To stay on one version of the theme:
-    # with:
-    #   theme-version: v1.0.0
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install quarto2==2.0.55   # change on purpose, after checking the site renders
+      - run: q2 render
+      - run: python3 .github/check-links.py _site   # a broken link stops the publishing
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

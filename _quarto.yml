@@ -1,0 +1,29 @@
+quarto-required: "^2"
+
+# the Aleph theme, from _extensions/mscuro-fbk/aleph: it brings the look, the Aleph and FBK
+# links, the search box, previous/next links and the footer
+project:
+  type: aleph
+
+website:
+  title: "Vote App"
+  description: "An electronic voting system for secure, verifiable and coercion-resistant remote voting."
+  favicon: assets/vote-ballot.svg
+  site-url: https://aleph.fbk.eu/vote-app-doc/
+  repo-url: https://github.com/aleph-fbk/vote-app-doc
+  navbar:
+    logo: assets/vote-ballot-white.svg
+    logo-alt: "Vote App logo"
+    right:
+      - icon: github
+        href: https://github.com/aleph-fbk/vote-app-doc
+        aria-label: Source on GitHub
+  sidebar:
+    contents:
+      - protocol/index.qmd
+      - bulletin_board/index.qmd
+      - performance/index.qmd
+
+# references for [@key] citations, numbered in IEEE style (it comes with the theme)
+bibliography: bib/references.bib
+csl: _extensions/mscuro-fbk/aleph/ieee.csl

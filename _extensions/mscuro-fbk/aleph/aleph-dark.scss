@@ -1,0 +1,27 @@
+/*-- scss:defaults --*/
+$body-bg: #15191e;
+$body-color: #dde3e9;
+$primary: #8cc4ee;
+$link-color: #8cc4ee;
+$text-muted: #9aa5b1;
+$code-block-bg: #1d232a;
+$code-color: #e2b6ff;  // inline code: cosmo's purple is too dark here
+$navbar-bg: #0a2c48;
+$navbar-fg: #ffffff;
+$navbar-hl: #ffffff;
+$border-color: #2b333c;
+$aleph-masthead-bg: #0a2c48;
+// tabs: the selected tab sits on the page colour with light text
+$nav-tabs-border-color: $border-color;
+$nav-tabs-link-active-color: $body-color;
+$nav-tabs-link-active-bg: $body-bg;
+$nav-tabs-link-active-border-color: $border-color $border-color $body-bg;
+$nav-tabs-link-hover-border-color: $border-color $border-color $border-color;
+
+/*-- scss:rules --*/
+// pictures drawn for white paper (class light-invertible) and TikZ: inverted,
+// hues kept; at 91% white turns into a dark grey close to the page, not black
+.tikz, .light-invertible { filter: invert(.91) hue-rotate(180deg); }
+// pictures drawn for a dark page are shown as they are
+.dark-invertible { filter: none; }
+
